@@ -1,0 +1,573 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Light split-flap system
+   paper · ink · one swappable accent · go green
+   ========================================================================== */
+
+@theme {
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #ffffff;
+  --color-ink: #0d0e10;
+  --color-ink-soft: #3a3e45;
+  --color-dim: #666b74;
+  --color-line: #e3e5e9;
+  --color-apron: #f3f4f6;
+  --color-runway: #1a4dff;
+  --color-go: #0e9f60;
+}
+
+/* One accent drives every highlight. Swap it here: --accent, the text that
+   sits on it (--accent-ink) and a pale tint (--accent-soft). */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --gutter: clamp(16px, 2.6vw, 36px);
+  --max: 1480px;
+  --accent: #2453ff;
+  --accent-ink: #ffffff;
+  --accent-soft: #eef2ff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-runway);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 14px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+@layer components {
+/* ---------- Primitives ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 76;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 76;
+  font-size: clamp(44px, 7vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+/* Wayfinding sign tile: the yellow code block */
+.sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.28em 0.5em 0.24em;
+  border-radius: 0.22em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  background: #fff;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.status--live {
+  color: var(--color-go);
+}
+
+.status--private {
+  color: var(--color-dim);
+}
+.status--archived {
+  color: #a26b00;
+}
+
+
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn--ink {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn--ink:hover {
+  box-shadow: 0 12px 24px -12px rgb(13 14 16 / 0.55);
+}
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--accent:hover {
+  background: color-mix(in oklab, var(--accent) 88%, black);
+  box-shadow: 0 12px 24px -12px color-mix(in oklab, var(--accent) 80%, transparent);
+}
+.btn--ghost {
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+}
+.btn--ghost:hover {
+  border-color: var(--color-ink);
+}
+.btn svg {
+  transition: transform 0.25s var(--ease-out);
+}
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- Split-flap ---------- */
+
+.flapboard {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--tile) * 0.36);
+  row-gap: calc(var(--tile) * 0.14);
+}
+.flap-word {
+  display: flex;
+  gap: calc(var(--tile) * 0.06);
+}
+.flap {
+  --r: calc(var(--tile) * 0.1);
+  position: relative;
+  flex: none;
+  width: var(--tile);
+  height: calc(var(--tile) * 1.34);
+  perspective: calc(var(--tile) * 5);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 84;
+  font-size: calc(var(--tile) * 1.04);
+  color: var(--color-ink);
+  border-radius: var(--r);
+  box-shadow:
+    0 1px 1px rgb(13 14 16 / 0.05),
+    0 calc(var(--tile) * 0.14) calc(var(--tile) * 0.3)
+      calc(var(--tile) * -0.16) rgb(13 14 16 / 0.28);
+}
+.flap::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: rgb(13 14 16 / 0.16);
+}
+.flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border: 1px solid rgb(13 14 16 / 0.09);
+}
+.flap-half > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: 0.04em;
+}
+.flap-top {
+  top: 0;
+  border-bottom: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+}
+.flap-top > span {
+  top: 0;
+}
+.flap-bottom {
+  top: 50%;
+  border-top: 0;
+  border-radius: 0 0 var(--r) var(--r);
+  background: linear-gradient(180deg, #eef0f2 0%, #f8f9fa 100%);
+}
+.flap-bottom > span {
+  top: -100%;
+}
+
+.flap--signal {
+  color: var(--accent-ink);
+}
+.flap--signal .flap-half {
+  border-color: rgb(13 14 16 / 0.08);
+}
+.flap--signal .flap-top {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 86%, white) 0%,
+    var(--accent) 100%
+  );
+}
+.flap--signal .flap-bottom {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 88%, black) 0%,
+    var(--accent) 100%
+  );
+}
+.flap--signal::after {
+  background: rgb(13 14 16 / 0.28);
+}
+
+.flap-fold {
+  z-index: 3;
+  transform-origin: 50% 100%;
+  animation: flap-fold var(--flip, 60ms) cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+.flap-unfold {
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  animation: flap-unfold var(--flip, 60ms) cubic-bezier(0, 0.55, 0.45, 1)
+    var(--flip, 60ms) forwards;
+}
+/* Transform-only keyframes: flips stay on the compositor. */
+@keyframes flap-fold {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes flap-unfold {
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Hero name sizing via container queries */
+.hero-name {
+  container-type: inline-size;
+}
+.hero-name .flapboard {
+  --tile: calc(100cqi / 8.5);
+}
+@container (min-width: 760px) {
+  .hero-name .flapboard {
+    --tile: calc(100cqi / 14.08);
+  }
+}
+.hero-route {
+  container-type: inline-size;
+}
+.hero-route .flapboard {
+  --tile: clamp(16px, calc(100cqi / 17.1), 44px);
+}
+
+/* ---------- Off-screen rendering ---------- */
+
+/* Sections below the fold skip layout and paint until they're near the viewport.
+   "auto" remembers each section's real height once rendered, so scrolling stays stable. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
+
+/* ---------- Reveal ---------- */
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Browser + phone frames ---------- */
+
+.browser {
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 2px rgb(13 14 16 / 0.04),
+    0 40px 80px -40px rgb(13 14 16 / 0.35);
+  overflow: hidden;
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--color-line);
+  background: #fafafb;
+}
+.phone {
+  position: relative;
+  border-radius: 34px;
+  padding: 7px;
+  background: var(--color-ink);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 40px 60px -30px rgb(13 14 16 / 0.5);
+}
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  aspect-ratio: 9 / 19.5;
+  background: #eee;
+}
+
+/* ---------- Projects board ---------- */
+
+.board-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1.5fr) minmax(0, 1.4fr) minmax(0, 1fr) 128px 28px;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+}
+@media (max-width: 899px) {
+  .board-row {
+    grid-template-columns: 58px minmax(0, 1fr) auto 20px;
+    gap: 14px;
+    padding: 0 14px;
+  }
+  .board-row .col-via,
+  .board-row .col-gate {
+    display: none;
+  }
+}
+
+.board-trigger {
+  width: 100%;
+  text-align: left;
+  min-height: 72px;
+  transition: background-color 0.2s;
+}
+.board-trigger:hover {
+  background: var(--accent-soft);
+}
+.board-item[data-open="true"] .board-trigger {
+  background: color-mix(in oklab, var(--accent-soft) 70%, var(--accent) 8%);
+}
+.board-item[data-open="true"] .board-chevron {
+  transform: rotate(45deg);
+}
+.board-chevron {
+  transition: transform 0.3s var(--ease-out);
+}
+.board-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+.board-item[data-open="true"] .board-panel {
+  grid-template-rows: 1fr;
+}
+
+/* ---------- Contact card ---------- */
+
+.pass {
+  --notch: 18px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 60px 100px -50px rgb(13 14 16 / 0.35);
+}
+@media (min-width: 1024px) {
+  .pass {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .pass-stub {
+    border-left: 2px dashed var(--color-line);
+    position: relative;
+  }
+  .pass-stub::before,
+  .pass-stub::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--notch) * -1 - 1px);
+    width: calc(var(--notch) * 2);
+    height: calc(var(--notch) * 2);
+    border-radius: 999px;
+    background: var(--color-apron);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .pass-stub::before {
+    top: calc(var(--notch) * -1);
+  }
+  .pass-stub::after {
+    bottom: calc(var(--notch) * -1);
+  }
+}
+@media (max-width: 1023px) {
+  .pass-stub {
+    border-top: 2px dashed var(--color-line);
+  }
+}
+
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

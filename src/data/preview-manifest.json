@@ -1,0 +1,123 @@
+{
+  "nsib": {
+    "desktop": "/previews/nsib/desktop.webp",
+    "desktopFull": "/previews/nsib/desktop-full.webp",
+    "mobile": "/previews/nsib/mobile.webp",
+    "mobileFull": "/previews/nsib/mobile-full.webp",
+    "poster": "/previews/nsib/poster.webp",
+    "videoMp4": "/previews/nsib/scroll.mp4",
+    "videoWebm": "/previews/nsib/scroll.webm",
+    "embedAllowed": false,
+    "capturedAt": "2026-12-01T22:28:30.495Z"
+  },
+  "liftby4west": {
+    "desktop": "/previews/liftby4west/desktop.webp",
+    "desktopFull": "/previews/liftby4west/desktop-full.webp",
+    "mobile": "/previews/liftby4west/mobile.webp",
+    "mobileFull": "/previews/liftby4west/mobile-full.webp",
+    "poster": "/previews/liftby4west/poster.webp",
+    "videoMp4": "/previews/liftby4west/scroll.mp4",
+    "videoWebm": "/previews/liftby4west/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:29:00.295Z"
+  },
+  "naape": {
+    "desktop": "/previews/naape/desktop.webp",
+    "desktopFull": "/previews/naape/desktop-full.webp",
+    "mobile": "/previews/naape/mobile.webp",
+    "mobileFull": "/previews/naape/mobile-full.webp",
+    "poster": "/previews/naape/poster.webp",
+    "videoMp4": "/previews/naape/scroll.mp4",
+    "videoWebm": "/previews/naape/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:29:39.074Z"
+  },
+  "mentis": {
+    "desktop": "/previews/mentis/desktop.webp",
+    "desktopFull": "/previews/mentis/desktop-full.webp",
+    "mobile": "/previews/mentis/mobile.webp",
+    "mobileFull": "/previews/mentis/mobile-full.webp",
+    "poster": "/previews/mentis/poster.webp",
+    "videoMp4": "/previews/mentis/scroll.mp4",
+    "videoWebm": "/previews/mentis/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:30:14.136Z"
+  },
+  "heritage-property": {
+    "desktop": "/previews/heritage-property/desktop.webp",
+    "desktopFull": "/previews/heritage-property/desktop-full.webp",
+    "mobile": "/previews/heritage-property/mobile.webp",
+    "mobileFull": "/previews/heritage-property/mobile-full.webp",
+    "poster": "/previews/heritage-property/poster.webp",
+    "videoMp4": "/previews/heritage-property/scroll.mp4",
+    "videoWebm": "/previews/heritage-property/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:30:50.700Z"
+  },
+  "workby4west": {
+    "desktop": "/previews/workby4west/desktop.webp",
+    "desktopFull": "/previews/workby4west/desktop-full.webp",
+    "mobile": "/previews/workby4west/mobile.webp",
+    "mobileFull": "/previews/workby4west/mobile-full.webp",
+    "poster": "/previews/workby4west/poster.webp",
+    "videoMp4": "/previews/workby4west/scroll.mp4",
+    "videoWebm": "/previews/workby4west/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:47:27.905Z"
+  },
+  "ncmm-artifact-system": {
+    "desktop": "/previews/ncmm-artifact-system/desktop.webp",
+    "desktopFull": "/previews/ncmm-artifact-system/desktop-full.webp",
+    "mobile": "/previews/ncmm-artifact-system/mobile.webp",
+    "mobileFull": "/previews/ncmm-artifact-system/mobile-full.webp",
+    "poster": "/previews/ncmm-artifact-system/poster.webp",
+    "videoMp4": "/previews/ncmm-artifact-system/scroll.mp4",
+    "videoWebm": "/previews/ncmm-artifact-system/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:48:41.006Z"
+  },
+  "cnxigov": {
+    "desktop": "/previews/cnxigov/desktop.webp",
+    "desktopFull": "/previews/cnxigov/desktop-full.webp",
+    "mobile": "/previews/cnxigov/mobile.webp",
+    "mobileFull": "/previews/cnxigov/mobile-full.webp",
+    "poster": "/previews/cnxigov/poster.webp",
+    "videoMp4": "/previews/cnxigov/scroll.mp4",
+    "videoWebm": "/previews/cnxigov/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:49:15.746Z"
+  },
+  "email-engine": {
+    "desktop": "/previews/email-engine/desktop.webp",
+    "desktopFull": "/previews/email-engine/desktop-full.webp",
+    "mobile": "/previews/email-engine/mobile.webp",
+    "mobileFull": "/previews/email-engine/mobile-full.webp",
+    "poster": "/previews/email-engine/poster.webp",
+    "videoMp4": "/previews/email-engine/scroll.mp4",
+    "videoWebm": "/previews/email-engine/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:49:46.545Z"
+  },
+  "testis": {
+    "desktop": "/previews/testis/desktop.webp",
+    "desktopFull": "/previews/testis/desktop-full.webp",
+    "mobile": "/previews/testis/mobile.webp",
+    "mobileFull": "/previews/testis/mobile-full.webp",
+    "poster": "/previews/testis/poster.webp",
+    "videoMp4": "/previews/testis/scroll.mp4",
+    "videoWebm": "/previews/testis/scroll.webm",
+    "embedAllowed": false,
+    "capturedAt": "2026-12-01T22:51:08.611Z"
+  },
+  "cleanfreaks": {
+    "desktop": "/previews/cleanfreaks/desktop.webp",
+    "desktopFull": "/previews/cleanfreaks/desktop-full.webp",
+    "mobile": "/previews/cleanfreaks/mobile.webp",
+    "mobileFull": "/previews/cleanfreaks/mobile-full.webp",
+    "poster": "/previews/cleanfreaks/poster.webp",
+    "videoMp4": "/previews/cleanfreaks/scroll.mp4",
+    "videoWebm": "/previews/cleanfreaks/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-01T22:54:47.312Z"
+  }
+}
