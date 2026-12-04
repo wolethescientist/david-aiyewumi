@@ -172,7 +172,7 @@ const RAW_PROJECTS: Project[] = [
       "Monthly giving for the LAUMGA alumni foundation. Supporters pick a pledge tier (Supporter, Builder or Guardian), approve a bank mandate once, and their pledge is then debited from their bank account every month.",
     whatIBuilt:
       "Built the payment mandate system: bank-linked mandates, a daily job that queues one payment per due mandate, double-charge protection, retries for failed debits, and reconciliation reports.",
-    stack: ["NestJS", "MongoDB", "BullMQ", "Paystack", "Flutterwave", "Cron jobs"],
+    stack: ["NestJS", "MongoDB", "BullMQ", "Redis", "Paystack", "Flutterwave", "Cron jobs"],
     highlight: "Monthly Pledges · Bank Mandates · Reconciliation",
   },
 

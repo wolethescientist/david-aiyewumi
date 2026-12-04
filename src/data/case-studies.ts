@@ -553,7 +553,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     architecture: [
       { label: "Supporters", nodes: ["Membership page", "Pledge tiers", "Mandate approval"] },
       { label: "Scheduling", nodes: ["Daily cron job (NestJS)", "Due, active mandates"] },
-      { label: "Payments", nodes: ["BullMQ payment queue", "Reference check", "Retries with growing delays"] },
+      { label: "Payments", nodes: ["BullMQ payment queue (Redis)", "Reference check", "Retries with growing delays"] },
       { label: "Providers & data", nodes: ["Paystack", "Flutterwave", "MongoDB", "Reconciliation reports"] },
     ],
     gallery: [
