@@ -551,13 +551,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
       ],
     },
-    // TODO(confirm): Name the real technology in each layer (backend language,
-    // database, queue, bank or payment provider) once confirmed.
+    // TODO(confirm): Name the job queue technology, if it isn't the cron jobs themselves.
     architecture: [
       { label: "Supporters", nodes: ["Membership page", "Pledge tiers", "Mandate approval"] },
-      { label: "Scheduling", nodes: ["Daily scheduled job", "Due, active mandates"] },
-      { label: "Payments", nodes: ["Payment job queue", "Reference check", "Retries with growing delays"] },
-      { label: "Bank & records", nodes: ["Bank integration", "Reconciliation reports"] },
+      { label: "Scheduling", nodes: ["Daily cron job (NestJS)", "Due, active mandates"] },
+      { label: "Payments", nodes: ["NestJS payment jobs", "Reference check", "Retries with growing delays"] },
+      { label: "Providers & data", nodes: ["Paystack", "Flutterwave", "MongoDB", "Reconciliation reports"] },
     ],
     gallery: [
       { src: "/previews/laumga-mandate/mobile.webp", alt: "The membership page on mobile", kind: "mobile" },
