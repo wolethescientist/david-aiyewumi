@@ -16,6 +16,29 @@ export interface ArchitectureLayer {
   nodes: string[];
 }
 
+export interface FlowNode {
+  label: string;
+  note?: string;
+  /** start: where the flow begins · go: a good outcome · stop: a failure outcome */
+  tone?: "start" | "go" | "stop";
+}
+
+export interface FlowLane {
+  label: string;
+  /** Nodes in order, joined by arrows. */
+  nodes: FlowNode[];
+  /** An alternative path that leaves this lane, drawn underneath it. */
+  branch?: { label: string; nodes: FlowNode[] };
+}
+
+/** A state-flow diagram plus short written parts explaining it. */
+export interface HowItWorks {
+  title: string;
+  intro: string;
+  flow: FlowLane[];
+  parts: { title: string; body: string }[];
+}
+
 export interface CaseStudy {
   slug: string;
   /** One sentence shown under the title. */
@@ -28,11 +51,13 @@ export interface CaseStudy {
   /** The pieces David built, each a short title + explanation. */
   scope: { title: string; body: string }[];
   /** The core journey through the product, in order. */
-  journey: { title: string; intro: string; steps: CaseStudyStep[] };
+  journey?: { title: string; intro: string; steps: CaseStudyStep[] };
+  /** A diagram and short notes on how the core system behaves. */
+  howItWorks?: HowItWorks;
   /** System layout, left (clients) to right (data & integrations). */
   architecture: ArchitectureLayer[];
   /** Engineering decisions worth explaining. */
-  decisions: { title: string; body: string }[];
+  decisions?: { title: string; body: string }[];
   /** Extra screens beyond the scroll recording. */
   gallery: { src: string; alt: string; kind: "desktop" | "mobile" }[];
 }
@@ -443,6 +468,101 @@ export const CASE_STUDIES: CaseStudy[] = [
       { src: "/previews/naape/mobile.webp", alt: "naape.ng on mobile", kind: "mobile" },
       { src: "/previews/naape/frame-b.webp", alt: "Why join: advocacy, training, safety standards, networking", kind: "desktop" },
       { src: "/previews/naape/frame-a.webp", alt: "About the association", kind: "desktop" },
+    ],
+  },
+  {
+    slug: "laumga-mandate",
+    tagline:
+      "Monthly pledges for an alumni foundation: a supporter approves a mandate once, and each month's pledge is collected from their bank account automatically.",
+    // TODO(confirm): Role wording.
+    role: "Engineer, payment mandate system",
+    platforms: ["Membership page", "Mandate & payment jobs", "Reconciliation reports"],
+    sector: "Non-profit",
+    brief: [
+      "LAUMGA is an alumni foundation. Its Mandate program funds welfare, scholarships and campus support through monthly pledges at three tiers: Supporter, Builder and Guardian.",
+      "The foundation needed to collect those pledges every month without asking supporters to pay by hand each time. With a mandate, a supporter approves once and the payment is then taken from their bank account each month.",
+    ],
+    scope: [
+      {
+        title: "Bank-linked mandates",
+        body: "Recurring payment authorisations connected to the bank, so an approved pledge can be collected every month.",
+      },
+      {
+        title: "Daily payment job",
+        body: "A scheduled job runs every day, finds approved mandates that are due, and queues one payment job for each.",
+      },
+      {
+        title: "Retries for failed debits",
+        body: "A failed debit is tried again a few times, with a longer wait each time. If it still fails, it's marked failed and flagged for follow-up.",
+      },
+      {
+        title: "Reconciliation reports",
+        body: "After each billing cycle, a report compares the bank's records with ours.",
+      },
+    ],
+    // TODO(confirm): Add any other mandate states the system uses (for example
+    // cancelled or paused) and the exact retry count. Only the states and
+    // behaviour confirmed so far are shown.
+    howItWorks: {
+      title: "How a pledge gets paid",
+      intro:
+        "A mandate has to be approved before it can be charged. After that, every month follows the same path.",
+      flow: [
+        {
+          label: "The mandate",
+          nodes: [
+            { label: "Pending approval", note: "Waiting for the supporter to approve it", tone: "start" },
+            { label: "Active", note: "Approved once, collected every month", tone: "go" },
+          ],
+        },
+        {
+          label: "Every month, active mandates only",
+          nodes: [
+            { label: "Due", note: "Found by the daily job" },
+            { label: "Payment job queued", note: "One per mandate" },
+            { label: "Reference checked", note: "Mandate + billing month" },
+            { label: "Paid", tone: "go" },
+          ],
+          branch: {
+            label: "If the debit fails",
+            nodes: [
+              { label: "Retried", note: "A few times, waiting longer each time" },
+              { label: "Marked failed", note: "Flagged for follow-up", tone: "stop" },
+            ],
+          },
+        },
+        {
+          label: "After each cycle",
+          nodes: [{ label: "Reconciliation report", note: "The bank's records against ours" }],
+        },
+      ],
+      parts: [
+        {
+          title: "How a mandate moves",
+          body: "A new mandate starts as pending approval. Once the supporter approves it, it becomes active, and a payment only ever runs on an active mandate. Each day a scheduled job finds the active mandates that are due and queues one payment job for each of them.",
+        },
+        {
+          title: "No double charges",
+          body: "Every payment attempt carries a unique reference built from the mandate and the billing month. The job checks that reference before it charges, so a job that runs twice still can't take the same month's pledge twice.",
+        },
+        {
+          title: "Reconciliation",
+          body: "After each cycle, a reconciliation report compares what the bank recorded with what our system recorded. Any payment where the two disagree shows up in the report, so it can be looked into.",
+        },
+      ],
+    },
+    // TODO(confirm): Name the real technology in each layer (backend language,
+    // database, queue, bank or payment provider) once confirmed.
+    architecture: [
+      { label: "Supporters", nodes: ["Membership page", "Pledge tiers", "Mandate approval"] },
+      { label: "Scheduling", nodes: ["Daily scheduled job", "Due, active mandates"] },
+      { label: "Payments", nodes: ["Payment job queue", "Reference check", "Retries with growing delays"] },
+      { label: "Bank & records", nodes: ["Bank integration", "Reconciliation reports"] },
+    ],
+    gallery: [
+      { src: "/previews/laumga-mandate/mobile.webp", alt: "The membership page on mobile", kind: "mobile" },
+      { src: "/previews/laumga-mandate/frame-a.webp", alt: "The three monthly pledge tiers", kind: "desktop" },
+      { src: "/previews/laumga-mandate/frame-b.webp", alt: "How the foundation puts monthly mandates to work", kind: "desktop" },
     ],
   },
 ];

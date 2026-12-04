@@ -119,5 +119,16 @@
     "videoWebm": "/previews/cleanfreaks/scroll.webm",
     "embedAllowed": true,
     "capturedAt": "2026-12-01T22:54:47.312Z"
+  },
+  "laumga-mandate": {
+    "desktop": "/previews/laumga-mandate/desktop.webp",
+    "desktopFull": "/previews/laumga-mandate/desktop-full.webp",
+    "mobile": "/previews/laumga-mandate/mobile.webp",
+    "mobileFull": "/previews/laumga-mandate/mobile-full.webp",
+    "poster": "/previews/laumga-mandate/poster.webp",
+    "videoMp4": "/previews/laumga-mandate/scroll.mp4",
+    "videoWebm": "/previews/laumga-mandate/scroll.webm",
+    "embedAllowed": true,
+    "capturedAt": "2026-12-04T12:13:05.412Z"
   }
 }

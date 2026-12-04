@@ -159,6 +159,25 @@ const RAW_PROJECTS: Project[] = [
     stack: ["Next.js", "Node.js", "TypeScript", "PostgreSQL", "Paystack"],
     highlight: "Verified Listings + Agent Profiles + Paystack",
   },
+  {
+    slug: "laumga-mandate",
+    code: "LMG",
+    title: "LAUMGA Payment Mandates",
+    domain: "laumgafoundation.org",
+    url: "https://www.laumgafoundation.org/membership",
+    kind: "live",
+    flagship: true,
+    categories: ["Full stack", "Backend"],
+    whatItIs:
+      "Monthly giving for the LAUMGA alumni foundation. Supporters pick a pledge tier (Supporter, Builder or Guardian), approve a bank mandate once, and their pledge is then debited from their bank account every month.",
+    whatIBuilt:
+      "Built the payment mandate system: bank-linked mandates, a daily job that queues one payment per due mandate, double-charge protection, retries for failed debits, and reconciliation reports.",
+    // TODO(confirm): Add the real stack once confirmed: backend language/framework,
+    // database, job queue, and the bank or payment provider behind the mandates.
+    // The tags below describe what the system does, not the technology.
+    stack: ["Recurring payments", "Bank mandates", "Scheduled jobs", "Job queue", "Reconciliation"],
+    highlight: "Monthly Pledges · Bank Mandates · Reconciliation",
+  },
 
   // ---------------------------------------------------------------------------
   // MORE WITH LIVE LINKS (7)

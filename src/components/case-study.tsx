@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CaseStudy } from "@/data/case-studies";
+import type { CaseStudy, CaseStudyStep, FlowLane, FlowNode } from "@/data/case-studies";
 import type { Project } from "@/data/projects";
 import { Reveal } from "./reveal";
 import { ScrollVideo } from "./scroll-video";
@@ -132,10 +132,32 @@ export function CaseStudyView({ study, project, index, total, next }: CaseStudyV
       </Section>
 
       {/* Journey */}
-      <Section label="The journey" title={study.journey.title}>
-        <p className="lede max-w-[720px]">{study.journey.intro}</p>
-        <Journey steps={study.journey.steps} />
-      </Section>
+      {study.journey ? (
+        <Section label="The journey" title={study.journey.title}>
+          <p className="lede max-w-[720px]">{study.journey.intro}</p>
+          <Journey steps={study.journey.steps} />
+        </Section>
+      ) : null}
+
+      {/* How it works: state flow + short notes */}
+      {study.howItWorks ? (
+        <Section label="How it works" title={study.howItWorks.title}>
+          <p className="lede max-w-[720px]">{study.howItWorks.intro}</p>
+          <StateFlow lanes={study.howItWorks.flow} />
+          <div className="mt-10 divide-y divide-line border-y border-line">
+            {study.howItWorks.parts.map((part, i) => (
+              <Reveal key={part.title} delay={i * 70}>
+                <div className="grid gap-3 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
+                  <h3 className="display text-[clamp(26px,2.4vw,34px)] uppercase">{part.title}</h3>
+                  <p className="text-[17px] text-ink-soft">
+                    <InlineCode text={part.body} />
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       {/* Architecture */}
       <Section label="Architecture" title="How it fits together">
@@ -143,20 +165,22 @@ export function CaseStudyView({ study, project, index, total, next }: CaseStudyV
       </Section>
 
       {/* Decisions */}
-      <Section label="Engineering notes" title="Decisions that mattered">
-        <div className="divide-y divide-line border-y border-line">
-          {study.decisions.map((d) => (
-            <Reveal key={d.title}>
-              <div className="grid gap-3 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
-                <h3 className="display text-[clamp(26px,2.4vw,34px)] uppercase">{d.title}</h3>
-                <p className="text-[17px] text-ink-soft">
-                  <InlineCode text={d.body} />
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      {study.decisions?.length ? (
+        <Section label="Engineering notes" title="Decisions that mattered">
+          <div className="divide-y divide-line border-y border-line">
+            {study.decisions.map((d) => (
+              <Reveal key={d.title}>
+                <div className="grid gap-3 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
+                  <h3 className="display text-[clamp(26px,2.4vw,34px)] uppercase">{d.title}</h3>
+                  <p className="text-[17px] text-ink-soft">
+                    <InlineCode text={d.body} />
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       {/* Gallery */}
       {study.gallery.length > 0 ? (
@@ -224,7 +248,7 @@ function Section({ label, title, children }: { label: string; title: string; chi
 }
 
 /** The product journey drawn as a route: each step a stop on one line. */
-function Journey({ steps }: { steps: CaseStudy["journey"]["steps"] }) {
+function Journey({ steps }: { steps: CaseStudyStep[] }) {
   return (
     <ol className="relative mt-10 grid gap-8 sm:grid-cols-2 xl:flex xl:gap-0">
       {steps.map((step, i) => (
@@ -269,20 +293,82 @@ function Architecture({ layers }: { layers: CaseStudy["architecture"] }) {
                 </ul>
               </div>
               {i < layers.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  className="flex items-center justify-center py-1 text-ink/40 lg:px-2 lg:py-0"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
+                <FlowArrow />
               ) : null}
             </div>
           ))}
         </div>
       </div>
     </Reveal>
+  );
+}
+
+/** Right-pointing arrow on wide screens, downward when stacked. */
+function FlowArrow() {
+  return (
+    <span aria-hidden="true" className="flex items-center justify-center py-1 text-ink/40 lg:px-2 lg:py-0">
+      <svg viewBox="0 0 24 24" className="h-5 w-5 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+const TONE_DOT: Record<NonNullable<FlowNode["tone"]> | "default", string> = {
+  start: "bg-accent border-accent",
+  go: "bg-go border-go",
+  stop: "bg-ink border-ink",
+  default: "bg-white border-ink",
+};
+
+function FlowNodes({ nodes, dashed = false }: { nodes: FlowNode[]; dashed?: boolean }) {
+  return (
+    <ol className="flex flex-col lg:flex-row lg:items-stretch">
+      {nodes.map((node, i) => (
+        <li key={node.label} className="flex flex-col lg:flex-1 lg:flex-row">
+          <div
+            className={`flex-1 rounded-xl border bg-white px-3.5 py-3 ${
+              dashed ? "border-dashed border-ink/30" : "border-line"
+            }`}
+          >
+            <p className="flex items-center gap-2 font-mono text-[12.5px] font-semibold leading-snug text-ink">
+              <span
+                aria-hidden="true"
+                className={`h-2.5 w-2.5 shrink-0 rounded-full border-2 ${TONE_DOT[node.tone ?? "default"]}`}
+              />
+              {node.label}
+            </p>
+            {node.note ? <p className="mt-1 text-[13px] leading-snug text-dim">{node.note}</p> : null}
+          </div>
+          {i < nodes.length - 1 ? <FlowArrow /> : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A state flow: each lane a row of states joined by arrows, with an optional failure branch. */
+function StateFlow({ lanes }: { lanes: FlowLane[] }) {
+  return (
+    <div className="mt-10 space-y-3 rounded-[24px] bg-apron p-4 sm:p-6">
+      {lanes.map((lane, i) => (
+        <Reveal key={lane.label} delay={i * 90}>
+          <div className="rounded-2xl border border-line bg-paper p-4">
+            <p className="label mb-3 !text-accent">{lane.label}</p>
+            <FlowNodes nodes={lane.nodes} />
+            {lane.branch ? (
+              <div className="mt-3 border-t border-dashed border-line pt-3">
+                <p className="label mb-3 flex items-center gap-1.5">
+                  <span aria-hidden="true">↳</span>
+                  {lane.branch.label}
+                </p>
+                <FlowNodes nodes={lane.branch.nodes} dashed />
+              </div>
+            ) : null}
+          </div>
+        </Reveal>
+      ))}
+    </div>
   );
 }
 

@@ -12,7 +12,7 @@ import { getGitHubActivity } from "@/lib/github";
 import { findPhoto } from "@/lib/photo";
 import { CASE_STUDY_ORDER } from "@/data/case-studies";
 
-/** Flagships follow the case-study order: logistics, health, real estate, then public sector. */
+/** Flagships follow the case-study order: logistics, health, real estate, public sector, then non-profit. */
 const STARTUP = FLAGSHIP_PROJECTS.find((p) => p.founder);
 const FLAGSHIPS = FLAGSHIP_PROJECTS.filter((p) => !p.founder).sort(
   (a, b) => CASE_STUDY_ORDER.indexOf(a.slug) - CASE_STUDY_ORDER.indexOf(b.slug),
