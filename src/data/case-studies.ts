@@ -474,8 +474,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "laumga-mandate",
     tagline:
       "Monthly pledges for an alumni foundation: a supporter approves a mandate once, and each month's pledge is collected from their bank account automatically.",
-    // TODO(confirm): Role wording.
-    role: "Engineer, payment mandate system",
+    role: "Full-stack engineer",
     platforms: ["Membership page", "Mandate & payment jobs", "Reconciliation reports"],
     sector: "Non-profit",
     brief: [
@@ -551,11 +550,10 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
       ],
     },
-    // TODO(confirm): Name the job queue technology, if it isn't the cron jobs themselves.
     architecture: [
       { label: "Supporters", nodes: ["Membership page", "Pledge tiers", "Mandate approval"] },
       { label: "Scheduling", nodes: ["Daily cron job (NestJS)", "Due, active mandates"] },
-      { label: "Payments", nodes: ["NestJS payment jobs", "Reference check", "Retries with growing delays"] },
+      { label: "Payments", nodes: ["BullMQ payment queue", "Reference check", "Retries with growing delays"] },
       { label: "Providers & data", nodes: ["Paystack", "Flutterwave", "MongoDB", "Reconciliation reports"] },
     ],
     gallery: [
